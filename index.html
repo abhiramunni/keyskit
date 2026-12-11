@@ -247,3 +247,53 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 44px;colo
   <section id="drills">
     <div class="sec-head reveal">
       <div><div class="eyebrow">Fix the slow keys</div><h2>Finger drills</h2></div>
+
+      <p>Short, boring on purpose — that is why they work. Two minutes on one row beats an hour of random typing.</p>
+    </div>
+    <div class="grid3" id="drillGrid"></div>
+  </section>
+
+  <figure class="flat-photo reveal">
+    <img src="keyskit-flatlay.webp" alt="Hands resting on the home row of a cream keyboard, seen from above" onerror="this.style.display='none'">
+  </figure>
+
+  <section id="lessons">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Eight small lessons</div><h2>Learn it in order</h2></div>
+      <p id="lessonSummary">Tick a lesson only when it feels easy, not when you have merely read it.</p>
+    </div>
+    <div id="lessonList"></div>
+  </section>
+
+  <section id="ladder">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Where do you stand?</div><h2>The speed ladder</h2></div>
+      <p>Honest benchmarks for everyday typing. Most office jobs are comfortable at 40 WPM with clean accuracy.</p>
+    </div>
+    <div class="ladder reveal" id="ladderList"></div>
+  </section>
+
+  <section id="history">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Saved on this device</div><h2>Your history</h2></div>
+      <p>Every finished test lands here. Watch the week chart, not single scores — typing speed wobbles day to day.</p>
+    </div>
+    <div class="split">
+      <div class="card reveal">
+        <h3>Minutes practised, last 7 days</h3>
+        <p id="weekSummary"></p>
+        <canvas id="weekChart" width="640" height="190"></canvas>
+        <div id="histList"></div>
+      </div>
+      <div class="card reveal">
+        <h3>Your WPM goal</h3>
+        <p>Pick a target you can reach in a month. Small goals get finished; heroic ones get abandoned.</p>
+        <div class="ring-wrap" style="margin:18px 0">
+          <div class="ring">
+            <svg width="132" height="132"><circle cx="66" cy="66" r="56" fill="none" stroke="#f3e7d3" stroke-width="13"/><circle id="goalRing" cx="66" cy="66" r="56" fill="none" stroke="#c05a33" stroke-width="13" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"/></svg>
+            <div class="val"><div><b id="goalPct">0%</b><br><span>of goal</span></div></div>
+          </div>
+          <div>
+            <p id="goalText"></p>
+          </div>
+        </div>
