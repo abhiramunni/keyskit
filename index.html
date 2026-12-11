@@ -197,3 +197,53 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 44px;colo
       </div>
     </div>
     <figure class="hero-photo">
+
+      <img src="keyskit-hero.webp" alt="A cream and bronze keyboard on a wooden desk beside chai and a notebook in golden light" onerror="this.style.display='none'">
+      <figcaption>Home row first. Speed follows accuracy — always.</figcaption>
+    </figure>
+  </div>
+
+  <div class="stats" id="statStrip"></div>
+
+  <section id="test">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">The carriage</div><h2>Speed test</h2></div>
+      <p>Click the paper, then type what you see. The clock starts on your first keystroke — no pressure before that.</p>
+    </div>
+    <div class="helper reveal"><b>How to read your score:</b> WPM means words per minute (5 characters = 1 word). Accuracy matters more — 40 WPM at 98% beats 55 WPM full of backspaces.</div>
+    <div class="carriage reveal">
+      <div class="ruler"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span></div>
+      <div class="sheet" id="sheet">
+        <div class="test-controls">
+          <button class="chip mode-chip on" data-mode="30">30 seconds</button>
+          <button class="chip mode-chip" data-mode="60">60 seconds</button>
+          <button class="chip mode-chip" data-mode="passage">Full passage</button>
+          <button class="chip cat-chip on" data-cat="everyday">Everyday</button>
+          <button class="chip cat-chip" data-cat="work">Work &amp; exams</button>
+          <button class="chip cat-chip" data-cat="story">Story</button>
+          <div class="test-meta">
+            <div><b id="mWpm">0</b><span>WPM</span></div>
+            <div><b id="mAcc">100%</b><span>Accuracy</span></div>
+            <div><b id="mTime">30</b><span>Seconds</span></div>
+          </div>
+        </div>
+        <div id="passage" aria-label="Typing passage. Click and type."></div>
+        <input id="typeInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the passage here">
+        <div class="progress-line"><i id="progBar"></i></div>
+        <div class="test-actions">
+          <button class="btn small" id="restartBtn">Restart</button>
+          <button class="btn small ghost" id="newBtn">New passage</button>
+          <span id="fingerHint">Click the paper to begin.</span>
+        </div>
+        <div id="resultCard"></div>
+      </div>
+    </div>
+    <div class="kb reveal" aria-hidden="true">
+      <div id="kbRows"></div>
+      <div class="kb-note">The glowing key is your next key. Keys that turn rusty are the ones you miss most — drill those below.</div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Fix the slow keys</div><h2>Finger drills</h2></div>
