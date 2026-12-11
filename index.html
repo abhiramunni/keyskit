@@ -347,3 +347,53 @@ function seedState(){
   return {seen:false,samples:true,goal:45,drills:{home:true,common:true},lessons:{0:true,1:true},
     errors:{b:4,n:3,p:3,q:2,z:2},
     history:[
+
+      {d:dayKey(-5),wpm:32,acc:92,mode:"30s",mins:2},
+      {d:dayKey(-4),wpm:35,acc:93,mode:"30s",mins:3},
+      {d:dayKey(-3),wpm:34,acc:91,mode:"60s",mins:2},
+      {d:dayKey(-2),wpm:38,acc:94,mode:"30s",mins:4},
+      {d:dayKey(-1),wpm:41,acc:95,mode:"60s",mins:3}
+    ]};
+}
+var state;
+try{var raw=localStorage.getItem(LS_KEY);state=raw?JSON.parse(raw):seedState();}catch(e){state=seedState();}
+if(!state.history)state=seedState();
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+save();
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},3200);}
+
+/* ---------- data ---------- */
+var PASSAGES={
+ everyday:[
+  "the morning bus was late again so we walked to the market and bought fresh bread eggs and a small bunch of bananas for breakfast",
+  "please remember to water the plants on the balcony and lock the front door when you leave for the office in the morning",
+  "a good cup of chai needs patience let the water boil slowly add the leaves and wait before you pour in the warm milk",
+  "we packed two shirts a towel and a phone charger then caught the evening train before the rain started over the city",
+  "the children finished their homework early and ran downstairs to play cricket in the lane until the street lights came on"],
+ work:[
+  "please find attached the updated report for your review kindly share your feedback before the meeting scheduled on friday morning",
+  "the candidate should have strong communication skills and a clear understanding of basic computer networks and operating systems",
+  "in this examination you must answer all questions clearly and manage your time so that every section gets equal attention",
+  "our team delivered the project two days early because we planned the work carefully and reviewed progress every single evening",
+  "dear sir with reference to your advertisement i wish to apply for the position and have enclosed my resume for your kind perusal"],
+ story:[
+  "the old lighthouse keeper climbed the narrow stairs each night carrying a lantern and a small notebook full of weather notes",
+  "beyond the river the road turned toward the hills where a single tea stall waited under a wide and patient banyan tree",
+  "she kept the brass key in a blue tin box and told nobody what door it opened not even her closest friend in the village",
+  "when the monsoon finally arrived the dry fields drank deeply and the frogs began their loud celebration in every pond",
+  "the little robot collected fallen stars in a glass jar hoping that one day the sky would ask for them back by name"]
+};
+var DRILLS=[
+ {id:"home",tag:"Start here",name:"Home row anchor",keys:"asdf jkl; asdf jkl;",text:"asdf jkl; asdf jkl; fall ask salad flask lass dad sad ask fall",why:"Your fingers live here. If home row is automatic, every other key is a short trip and back."},
+ {id:"top",tag:"Row two",name:"Top row reach",keys:"qwert yuiop",text:"qwert yuiop tree type write quiet power your report type tree",why:"Reach up, tap, come home. Never let your whole hand wander up to the top row."},
+ {id:"bottom",tag:"Row three",name:"Bottom row reach",keys:"zxcv bnm",text:"zxcv bnm brave cabin examine vacuum zombie name cabin brave",why:"The bottom row causes most missed letters. Slow, exact taps beat fast guesses here."},
+ {id:"common",tag:"Real words",name:"Most-used words",keys:"the and for you",text:"the and for you that with this from they know want been good",why:"These words are half of everyday typing. Make them free, and sentences get easy."},
+ {id:"numbers",tag:"Numbers",name:"Number row",keys:"12345 67890",text:"12345 67890 2026 4500 98765 12321 700 45 60 2027 100",why:"Dates, prices and phone numbers without looking down. Use the finger above each number."},
+ {id:"caps",tag:"Shift key",name:"Capitals & names",keys:"Shift + letter",text:"Arjun Bengaluru Kerala Monday January India Priya Kochi Delhi",why:"Opposite hand presses Shift. Left Shift for right-hand letters, and the other way round."}
+];
+var LESSONS=[
+ {t:"Sit like you mean it",p:"Feet flat, elbows near ninety degrees, wrists floating — never resting on the desk while you type. Screen at eye level if you can."},
+ {t:"Find the bumps on F and J",p:"Two tiny ridges tell your index fingers where home is. Feel for them every time you sit down; that one habit ends most looking-down."},
+ {t:"One finger, one column",p:"Each finger owns a slanted column of keys. When a finger reaches away, it must return home before the next letter."},
+ {t:"Accuracy first, speed second",p:"Type at the speed where you make almost no mistakes. Speed grows on its own; sloppy speed just practises errors."},
