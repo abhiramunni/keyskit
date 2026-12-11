@@ -59,3 +59,6 @@ node qa-test.js
 ## License
 
 MIT — see `LICENSE`.
+
+
+Verified live on 11 Dec 2026 at https://abhiramunni.github.io/keyskit/ — intro, hero, speed test and keyboard map all rendering.
