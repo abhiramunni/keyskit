@@ -697,3 +697,52 @@ function init(){
     copyText("KeysKit summary — best "+bestWpm()+" WPM, average accuracy "+avgAcc()+"%, "+state.history.length+" tests, "+streak()+"-day streak, goal "+state.goal+" WPM.");
   });
   $("samplesBtn").addEventListener("click",function(){
+
+    if(!state.samples){toast("Sample history is already removed.");return;}
+    state.history=state.history.filter(function(h){return h.d===dayKey(0);});
+    state.samples=false;save();renderStats();renderLadder();renderHistory();
+    toast("Sample history removed. What remains is yours.");
+  });
+  $("eraseBtn").addEventListener("click",function(){
+    if(this.dataset.armed==="1"){
+      try{localStorage.removeItem(LS_KEY);}catch(e){}
+      state=seedState();state.seen=true;state.samples=false;state.history=[];state.drills={};state.lessons={};state.errors={};
+      save();renderStats();renderDrills();renderLessons();renderLadder();renderHistory();renderKeyboard(test.text[test.typed.length]);
+      this.textContent="Erase everything";this.dataset.armed="";
+      toast("Everything erased. A clean sheet of paper.");
+    }else{
+      this.dataset.armed="1";this.textContent="Tap again to erase all";
+      var btn=this;setTimeout(function(){btn.dataset.armed="";btn.textContent="Erase everything";},3500);
+    }
+  });
+  $("coachNext").addEventListener("click",function(){
+    if(coachIdx<COACH.length-1)showCoach(coachIdx+1);
+    else{closeCoach();document.getElementById("test").scrollIntoView({behavior:"smooth"});}
+  });
+  $("coachSkip").addEventListener("click",closeCoach);
+
+  /* intro */
+  var intro=$("intro"),quick=state.seen;
+  function dismissIntro(){
+    if(intro.classList.contains("gone"))return;
+    intro.classList.add("gone");
+    if(!state.seen)setTimeout(function(){showCoach(0);},450);
+  }
+  intro.addEventListener("click",dismissIntro);
+  intro.addEventListener("keydown",dismissIntro);
+  setTimeout(dismissIntro,quick?900:3600);
+
+  /* reveal on scroll */
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});
+    },{threshold:0.12});
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"),function(el){io.observe(el);});
+  }else{
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal"),function(el){el.classList.add("in");});
+  }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+</script>
+</body>
+</html>
