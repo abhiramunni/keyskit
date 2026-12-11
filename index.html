@@ -547,3 +547,53 @@ function loadTest(text,mode,kind){
   Array.prototype.forEach.call(document.querySelectorAll(".mode-chip"),function(c){c.classList.toggle("on",c.getAttribute("data-mode")===String(mode));});
   renderPassage();updateMeta();
   $("fingerHint").innerHTML="Click the paper to begin. First key: <b>"+labelChar(text[0])+"</b> — "+(FINGERS[text[0].toLowerCase()]||"the matching finger")+".";
+
+  renderKeyboard(text[0]);
+}
+function labelChar(c){return c===" "?"space":c;}
+function renderPassage(){
+  var html="";
+  for(var i=0;i<test.text.length;i++){
+    var cls="ch";
+    if(i<test.typed.length)cls+=test.typed[i]===test.text[i]?" ok":" bad";
+    else if(i===test.typed.length)cls+=" cur";
+    html+='<span class="'+cls+'">'+(test.text[i]===" "?"&nbsp;":test.text[i])+'</span>';
+  }
+  $("passage").innerHTML=html;
+  $("progBar").style.width=(test.text.length?Math.round(test.typed.length/test.text.length*100):0)+"%";
+}
+function elapsedMin(){
+  if(!test.startAt)return 0;
+  return (Date.now()-test.startAt)/60000;
+}
+function currentWpm(){
+  var mins=elapsedMin();if(mins<=0.01)return 0;
+  var correct=test.typed.filter(function(c,i){return c===test.text[i];}).length;
+  return Math.round((correct/5)/mins);
+}
+function currentAcc(){
+  if(!test.totalKeys)return 100;
+  return Math.round(test.correctKeys/test.totalKeys*100);
+}
+function updateMeta(){
+  $("mWpm").textContent=currentWpm();
+  $("mAcc").textContent=currentAcc()+"%";
+  if(test.mode==="passage"){$("mTime").textContent=test.startAt?Math.floor((Date.now()-test.startAt)/1000):0;}
+  else{
+    var left=test.startAt?Math.max(0,parseInt(test.mode,10)-Math.floor((Date.now()-test.startAt)/1000)):parseInt(test.mode,10);
+    $("mTime").textContent=left;
+  }
+}
+function startClock(){
+  test.startAt=Date.now();
+  test.timer=setInterval(function(){
+    updateMeta();
+    if(test.mode!=="passage"&&Date.now()-test.startAt>=parseInt(test.mode,10)*1000)finishTest();
+  },200);
+}
+function finishTest(){
+  if(test.finished)return;
+  test.finished=true;clearInterval(test.timer);
+  var wpm=currentWpm(),acc=currentAcc();
+  var mins=Math.max(1,Math.round(elapsedMin()));
+  var isDrill=test.kind.indexOf("drill:")===0;
