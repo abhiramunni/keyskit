@@ -597,3 +597,53 @@ function finishTest(){
   var wpm=currentWpm(),acc=currentAcc();
   var mins=Math.max(1,Math.round(elapsedMin()));
   var isDrill=test.kind.indexOf("drill:")===0;
+
+  if(isDrill){
+    state.drills[test.kind.slice(6)]=true;save();renderDrills();
+  }else if(test.totalKeys>=10){
+    state.history.push({d:dayKey(0),wpm:wpm,acc:acc,mode:test.mode==="passage"?"passage":test.mode+"s",mins:mins});
+    save();
+  }
+  renderStats();renderLadder();renderHistory();
+  var verdict=wpm>=60?"Fast professional territory. Keep accuracy this clean and you are set.":
+    wpm>=45?"Office ready. This speed handles reports, exams and long emails comfortably.":
+    wpm>=35?"Solid everyday speed. Two weeks of drills usually adds five to eight WPM.":
+    wpm>=20?"A real starting point. Home-row drills will move this quickly — accuracy first.":
+    "Everyone starts here. Lesson 1 and the home-row drill are your next five minutes.";
+  if(acc<90)verdict+=" Accuracy under 90% is costing you speed — slow down a touch and watch WPM rise.";
+  var card=$("resultCard");
+  card.innerHTML="<h3>"+wpm+" WPM · "+acc+"% accurate</h3><p>"+verdict+"</p>"+
+    '<div class="test-actions"><button class="btn small" id="againBtn">Go again</button>'+
+    '<button class="btn small ghost" id="shareBtn">Copy result</button></div>';
+  card.className="show";
+  $("againBtn").addEventListener("click",function(){loadTest(test.text,test.mode,test.kind);$("typeInput").focus();});
+  $("shareBtn").addEventListener("click",function(){copyText("I typed "+wpm+" WPM at "+acc+"% accuracy on KeysKit.");});
+  toast(isDrill?"Drill complete and ticked off.":"Test saved to your history.");
+  renderKeyboard(null);
+}
+function handleInput(){
+  if(test.finished)return;
+  var val=$("typeInput").value;
+  if(val.length<test.typed.length){test.typed=test.typed.slice(0,val.length);}
+  else{
+    var fresh=val.slice(test.typed.length);
+    for(var i=0;i<fresh.length;i++){
+      var pos=test.typed.length;
+      if(pos>=test.text.length)break;
+      if(!test.startAt)startClock();
+      test.totalKeys++;
+      if(fresh[i]===test.text[pos])test.correctKeys++;
+      else{var k=test.text[pos].toLowerCase();state.errors[k]=(state.errors[k]||0)+1;}
+      test.typed.push(fresh[i]);
+    }
+    save();
+  }
+  renderPassage();updateMeta();
+  var next=test.text[test.typed.length];
+  if(next!==undefined){
+    $("fingerHint").innerHTML="Next: <b>"+labelChar(next)+"</b> — "+(FINGERS[next.toLowerCase()]||"the matching finger")+".";
+    renderKeyboard(next);
+  }
+  if(test.typed.length>=test.text.length&&test.text.length>0)finishTest();
+}
+function copyText(txt){
