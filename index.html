@@ -647,3 +647,53 @@ function handleInput(){
   if(test.typed.length>=test.text.length&&test.text.length>0)finishTest();
 }
 function copyText(txt){
+
+  function done(){toast("Copied. Paste it anywhere.");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){toast(txt);});}
+  else toast(txt);
+}
+
+/* ---------- wiring ---------- */
+var COACH=[
+ {t:"Take one honest test",p:"Click the paper in the carriage and type for thirty seconds. Do not try to be fast — try to be accurate. That score is your starting line."},
+ {t:"Read the rusty keys",p:"The keyboard below the test glows on your next key, and keys you miss turn rusty. Those rusty keys are exactly what to practise."},
+ {t:"Five minutes, daily",p:"One drill a day, ticked off below. Your streak, history and goal are saved on this device — come back tomorrow and beat today by a little."}
+];
+var coachIdx=0;
+function showCoach(i){
+  coachIdx=i;
+  $("coachTitle").textContent=COACH[i].t;
+  $("coachBody").textContent=COACH[i].p;
+  $("coachDots").innerHTML=COACH.map(function(_,j){return '<i class="'+(j===i?"on":"")+'"></i>';}).join("");
+  $("coachNext").textContent=i===COACH.length-1?"Start typing":"Next";
+  $("coach").classList.add("show");
+}
+function closeCoach(){$("coach").classList.remove("show");state.seen=true;save();}
+
+function init(){
+  renderStats();renderDrills();renderLessons();renderLadder();renderHistory();renderGuides();
+  test.passageIdx=Math.floor(Math.random()*PASSAGES.everyday.length);
+  loadTest(PASSAGES.everyday[test.passageIdx],"30","test");
+
+  $("sheet").addEventListener("click",function(){$("typeInput").focus();});
+  $("typeInput").addEventListener("input",handleInput);
+  $("restartBtn").addEventListener("click",function(){loadTest(test.text,test.mode,test.kind);$("typeInput").focus();});
+  $("newBtn").addEventListener("click",function(){loadTest(pickPassage(),test.mode==="passage"?"passage":test.mode,"test");$("typeInput").focus();});
+  Array.prototype.forEach.call(document.querySelectorAll(".mode-chip"),function(c){
+    c.addEventListener("click",function(){loadTest(test.kind==="test"?test.text:pickPassage(),c.getAttribute("data-mode"),"test");});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".cat-chip"),function(c){
+    c.addEventListener("click",function(){
+      test.cat=c.getAttribute("data-cat");
+      Array.prototype.forEach.call(document.querySelectorAll(".cat-chip"),function(x){x.classList.toggle("on",x===c);});
+      test.passageIdx=-1;
+      loadTest(pickPassage(),test.mode,"test");
+    });
+  });
+  $("goalRange").addEventListener("input",function(){
+    state.goal=parseInt($("goalRange").value,10);save();renderHistory();
+  });
+  $("copyBtn").addEventListener("click",function(){
+    copyText("KeysKit summary — best "+bestWpm()+" WPM, average accuracy "+avgAcc()+"%, "+state.history.length+" tests, "+streak()+"-day streak, goal "+state.goal+" WPM.");
+  });
+  $("samplesBtn").addEventListener("click",function(){
