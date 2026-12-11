@@ -397,3 +397,53 @@ var LESSONS=[
  {t:"Find the bumps on F and J",p:"Two tiny ridges tell your index fingers where home is. Feel for them every time you sit down; that one habit ends most looking-down."},
  {t:"One finger, one column",p:"Each finger owns a slanted column of keys. When a finger reaches away, it must return home before the next letter."},
  {t:"Accuracy first, speed second",p:"Type at the speed where you make almost no mistakes. Speed grows on its own; sloppy speed just practises errors."},
+
+ {t:"Read one word ahead",p:"Let your eyes stay a word in front of your fingers. Your hands type the word you already read, without pausing between letters."},
+ {t:"Never watch your hands",p:"Cover the keyboard with a cloth if you must. A week of awkwardness buys a lifetime of touch typing."},
+ {t:"Short daily sessions",p:"Five focused minutes daily beats one tired hour weekly. Stop while it still feels fresh, and come back tomorrow."},
+ {t:"Type real things",p:"Once drills feel easy, type your own emails, notes and messages without looking. Real words lock the skill in."}
+];
+var LADDER=[
+ {wpm:20,label:"Hunt and peck",note:"Looking at every key"},
+ {wpm:35,label:"Everyday user",note:"Emails and chats feel fine"},
+ {wpm:45,label:"Office ready",note:"Most jobs ask for about this"},
+ {wpm:60,label:"Fast professional",note:"Reports stop feeling slow"},
+ {wpm:75,label:"Very fast",note:"Faster than most handwriting by far"},
+ {wpm:90,label:"Elite",note:"Court reporters live up here"}
+];
+var GUIDES=[
+ {tag:"Posture",t:"Wrists float, shoulders drop",p:"Resting wrists on the desk bends them upward and slows every finger. Float them, keep shoulders loose, and shake your hands out every twenty minutes."},
+ {tag:"Method",t:"Why drills feel boring",p:"Repetition builds the finger map in your brain. Boring is the sign it is working — two focused minutes is a full dose."},
+ {tag:"Accuracy",t:"The backspace tax",p:"Every correction costs about three keystrokes of time. Typing five percent slower with no errors is usually faster overall."},
+ {tag:"Exams",t:"Typing tests in job exams",p:"Many government and bank exams test 35 WPM with high accuracy. Practise full passages, not just short bursts, in the final week."},
+ {tag:"Keyboard",t:"Any keyboard works",p:"A laptop keyboard is fine. What matters is the same keyboard daily, so your fingers learn one exact map of distances."},
+ {tag:"Habit",t:"The five-minute rule",p:"Attach practice to something daily — after morning chai, before lunch. A fixed trigger beats motivation every single time."}
+];
+var FINGERS={a:"left little finger",s:"left ring finger",d:"left middle finger",f:"left index finger",g:"left index finger",h:"right index finger",j:"right index finger",k:"right middle finger",l:"right ring finger",";":"right little finger",q:"left little finger",w:"left ring finger",e:"left middle finger",r:"left index finger",t:"left index finger",y:"right index finger",u:"right index finger",i:"right middle finger",o:"right ring finger",p:"right little finger",z:"left little finger",x:"left ring finger",c:"left middle finger",v:"left index finger",b:"left index finger",n:"right index finger",m:"right index finger"," ":"either thumb"};
+var KB_ROWS=[["1","2","3","4","5","6","7","8","9","0"],["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l",";"],["z","x","c","v","b","n","m",",",".","/"]];
+
+/* ---------- stats ---------- */
+function bestWpm(){return state.history.reduce(function(m,h){return Math.max(m,h.wpm);},0);}
+function avgAcc(){if(!state.history.length)return 0;return Math.round(state.history.reduce(function(s,h){return s+h.acc;},0)/state.history.length);}
+function streak(){var days={};state.history.forEach(function(h){days[h.d]=true;});var n=0,off=days[dayKey(0)]?0:-1;while(days[dayKey(off)]){n++;off--;}return n;}
+function renderStats(){
+  var cards=[
+    {b:bestWpm()+"",s:"Best WPM",n:"your fastest clean test"},
+    {b:avgAcc()+"%",s:"Average accuracy",n:"aim for 95% and above"},
+    {b:state.history.length+"",s:"Tests finished",n:"every one saved below"},
+    {b:streak()+" day"+(streak()===1?"":"s"),s:"Practice streak",n:streak()>0?"keep it alive today":"start one today"}
+  ];
+  $("statStrip").innerHTML=cards.map(function(c){return '<div class="stat reveal in"><b>'+c.b+'</b><span>'+c.s+'</span><small>'+c.n+'</small></div>';}).join("");
+}
+function renderLadder(){
+  var best=bestWpm();
+  $("ladderList").innerHTML=LADDER.map(function(r,i){
+    var next=LADDER[i+1]?LADDER[i+1].wpm:999;
+    var you=best>=r.wpm&&best<next;
+    return '<div class="rung'+(you?" you":"")+'"><b>'+r.wpm+' WPM</b><div class="bar"><i style="width:'+Math.round(r.wpm/90*100)+'%"></i></div><span><strong>'+r.label+'</strong> — '+r.note+(you?" · you are here":"")+'</span></div>';
+  }).join("");
+}
+function renderHistory(){
+  var last7=[],total=0;
+  for(var i=6;i>=0;i--){var k=dayKey(-i);var mins=state.history.filter(function(h){return h.d===k;}).reduce(function(s,h){return s+(h.mins||1);},0);last7.push({k:k,mins:mins});total+=mins;}
+  $("weekSummary").textContent=total+" minutes in the last 7 days. Five minutes a day is the whole secret.";
