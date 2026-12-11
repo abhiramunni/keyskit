@@ -447,3 +447,53 @@ function renderHistory(){
   var last7=[],total=0;
   for(var i=6;i>=0;i--){var k=dayKey(-i);var mins=state.history.filter(function(h){return h.d===k;}).reduce(function(s,h){return s+(h.mins||1);},0);last7.push({k:k,mins:mins});total+=mins;}
   $("weekSummary").textContent=total+" minutes in the last 7 days. Five minutes a day is the whole secret.";
+
+  var recent=state.history.slice(-6).reverse();
+  $("histList").innerHTML=recent.length?recent.map(function(h){
+    return '<div class="hist-row"><span>'+h.d+' · '+h.mode+'</span><span><b>'+h.wpm+' WPM</b> · '+h.acc+'% accurate</span></div>';
+  }).join(""):'<p style="padding:12px 0">No tests yet. Your first one takes thirty seconds.</p>';
+  drawChart(last7);
+  var pct=state.goal?Math.min(100,Math.round(bestWpm()/state.goal*100)):0;
+  $("goalRing").style.strokeDashoffset=String(352-352*pct/100);
+  $("goalPct").textContent=pct+"%";
+  $("goalVal").textContent=state.goal;
+  $("goalRange").value=state.goal;
+  $("goalText").innerHTML="Best so far: <b>"+bestWpm()+" WPM</b>. Goal: <b>"+state.goal+" WPM</b>."+(bestWpm()>=state.goal?" Goal reached — raise it a little.":" "+(state.goal-bestWpm())+" WPM to go. That is about two honest weeks.");
+}
+function drawChart(days){
+  var cv=$("weekChart");if(!cv||!cv.getContext)return;
+  var ctx;try{ctx=cv.getContext("2d");}catch(e){ctx=null;}
+  if(!ctx)return;
+  var W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  var max=Math.max(5,Math.max.apply(null,days.map(function(d){return d.mins;})));
+  var bw=W/7;
+  days.forEach(function(d,i){
+    var h=(H-46)*(d.mins/max),x=i*bw+bw*0.22,y=H-30-h;
+    ctx.fillStyle=d.mins?"#c05a33":"#e2d2b8";
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y,bw*0.56,Math.max(h,4),7);else ctx.rect(x,y,bw*0.56,Math.max(h,4));
+    ctx.fill();
+    ctx.fillStyle="#5d4633";ctx.font="700 15px Inter,sans-serif";ctx.textAlign="center";
+    ctx.fillText(d.mins+"m",x+bw*0.28,y-8);
+    ctx.fillStyle="#8a6f52";ctx.font="600 13px Inter,sans-serif";
+    ctx.fillText(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(d.k+"T12:00:00").getDay()],x+bw*0.28,H-8);
+  });
+}
+
+/* ---------- drills, lessons, guides ---------- */
+function renderDrills(){
+  $("drillGrid").innerHTML=DRILLS.map(function(d){
+    var done=!!state.drills[d.id];
+    return '<article class="card reveal in"><span class="tag">'+d.tag+'</span><h3>'+d.name+'</h3><p>'+d.why+'</p>'+
+      '<div class="drill-keys">'+d.keys+'</div><div class="row"><button class="btn small drill-btn" data-drill="'+d.id+'">Practise this</button>'+
+      '<span class="done-pill'+(done?"":" todo")+'">'+(done?"Done":"Not yet")+'</span></div></article>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".drill-btn"),function(btn){
+    btn.addEventListener("click",function(){
+      var d=DRILLS.filter(function(x){return x.id===btn.getAttribute("data-drill");})[0];
+      loadTest(d.text,"passage","drill:"+d.id);
+      document.getElementById("test").scrollIntoView({behavior:"smooth"});
+      toast("Drill loaded: "+d.name+". Click the paper and type slowly.");
+    });
+  });
+}
