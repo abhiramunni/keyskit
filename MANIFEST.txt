@@ -1,0 +1,11 @@
+KeysKit — file manifest
+index.html          the whole app (single file)
+keyskit-hero.webp   hero photo (AI-generated)
+keyskit-flatlay.webp home-row flat-lay photo (AI-generated)
+favicon.svg         keycap favicon
+qa-test.js          headless QA suite (53 assertions)
+README.md           this project, explained
+LICENSE             MIT
+404.html            blank-page fallback
+robots.txt          allow all
+.nojekyll           serve files as-is on GitHub Pages
