@@ -97,3 +97,53 @@ section{padding:44px 0 10px}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
 #resultCard h3{font-size:28px;margin-bottom:6px}
 #resultCard p{color:var(--ink2)}
+
+/* keyboard */
+.kb{background:linear-gradient(180deg,#3a2110,#2a1708);border-radius:24px;padding:20px 16px;box-shadow:var(--shadow);margin-top:18px}
+.kb-row{display:flex;gap:7px;justify-content:center;margin-bottom:7px}
+.key{flex:1;max-width:64px;aspect-ratio:1/.92;border-radius:11px;background:linear-gradient(180deg,#fff6e3,#ecd9b4);border:1px solid #cfa96f;box-shadow:0 4px 0 #8a5a24;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:clamp(12px,2vw,17px);color:var(--ink);position:relative;transition:all .12s;text-transform:uppercase}
+.key.wide{max-width:120px;flex:1.8}
+.key.next{background:linear-gradient(180deg,#ffd98a,var(--amber));transform:translateY(3px);box-shadow:0 1px 0 #8a5a24;color:#3a2110}
+.key.err1{background:linear-gradient(180deg,#f6c9a8,#eba87e)}
+.key.err2{background:linear-gradient(180deg,#eda27c,#dd7c4e);color:#fff7ea}
+.key small{position:absolute;bottom:3px;font-size:8px;letter-spacing:.08em;color:var(--bronze);font-family:Inter,sans-serif;font-weight:800}
+.kb-note{text-align:center;color:#d8c49c;font-size:13px;margin-top:10px}
+/* cards grid */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 8px 22px rgba(90,55,20,.07)}
+.card h3{font-size:22px;margin-bottom:6px}
+.card p{color:var(--ink2);font-size:15px}
+.tag{display:inline-block;background:var(--paper2);color:var(--terra);font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:99px;margin-bottom:12px}
+.drill-keys{font-family:"JetBrains Mono",monospace;background:var(--paper2);border-radius:12px;padding:10px 14px;margin:14px 0;font-size:15px;letter-spacing:.08em;word-break:break-all}
+.card .row{display:flex;align-items:center;gap:10px;margin-top:14px}
+.done-pill{margin-left:auto;font-weight:800;font-size:13px;color:var(--sage)}
+.done-pill.todo{color:var(--bronze)}
+/* lessons */
+.lesson{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:12px}
+.lesson .num{width:44px;height:44px;flex:none;border-radius:13px;background:linear-gradient(180deg,#fff6e3,#e9d3ac);border:1px solid #cfa96f;box-shadow:0 4px 0 #9a6a30;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--terra)}
+.lesson h3{font-size:19px}
+.lesson p{color:var(--ink2);font-size:14px}
+.lesson label{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
+.lesson input[type=checkbox]{width:22px;height:22px;accent-color:var(--terra)}
+/* ladder */
+.ladder{display:grid;gap:10px}
+.rung{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.rung b{font-family:Fraunces,serif;font-size:24px;min-width:110px}
+.rung .bar{flex:1;height:12px;background:var(--paper2);border-radius:99px;overflow:hidden}
+.rung .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--terra));border-radius:99px}
+.rung span{color:var(--ink2);font-size:14px;min-width:170px}
+.rung.you{border-color:var(--terra);background:#fdf0d8}
+/* history */
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+canvas#weekChart{width:100%;height:190px}
+.hist-row{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px dashed var(--line);font-size:15px}
+.hist-row b{font-family:"JetBrains Mono",monospace}
+.ring-wrap{display:flex;align-items:center;gap:20px}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{font-family:Fraunces,serif;font-size:32px;line-height:1}
+.ring .val span{font-size:11px;color:var(--ink2);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+input[type=range]{width:100%;accent-color:var(--terra);height:32px}
+.flat-photo{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/8;margin:26px 0 6px}
