@@ -147,3 +147,53 @@ canvas#weekChart{width:100%;height:190px}
 .ring .val span{font-size:11px;color:var(--ink2);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 input[type=range]{width:100%;accent-color:var(--terra);height:32px}
 .flat-photo{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/8;margin:26px 0 6px}
+
+.flat-photo img{width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink2);font-size:14px}
+.foot-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.btn.danger{background:transparent;border:2px solid var(--terra);color:var(--terra);box-shadow:none}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--ink);color:#faf3e7;padding:14px 24px;border-radius:99px;font-weight:700;z-index:150;transition:transform .4s cubic-bezier(.2,1.4,.4,1);box-shadow:var(--shadow);max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#coach{position:fixed;inset:0;z-index:140;background:rgba(42,26,18,.55);display:none;place-items:center;padding:20px}
+#coach.show{display:grid}
+.coach-card{background:var(--card);border-radius:24px;padding:30px;max-width:440px;width:100%;box-shadow:var(--shadow);animation:pop .4s}
+.coach-card h3{font-size:28px;margin-bottom:8px}
+.coach-card p{color:var(--ink2)}
+.coach-dots{display:flex;gap:7px;margin:18px 0}
+.coach-dots i{width:26px;height:6px;border-radius:99px;background:var(--paper2)}
+.coach-dots i.on{background:var(--terra)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid3,.grid2,.split{grid-template-columns:1fr}nav{display:none}.rung{flex-wrap:wrap}.rung span{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <div class="intro-keys"><span>K</span><span>E</span><span>Y</span><span>S</span></div>
+  <h1>Keys<em>Kit</em></h1>
+  <p>Type faster, without looking. Five quiet minutes a day beats one long, tired hour.</p>
+  <div class="intro-bar"><i></i></div>
+  <div class="skip">Tap anywhere to skip</div>
+</div>
+
+<header><div class="wrap hbar">
+  <a class="logo" href="#top"><span class="cap">K</span>KeysKit</a>
+  <nav>
+    <a href="#test">Speed test</a><a href="#drills">Drills</a><a href="#lessons">Lessons</a>
+    <a href="#ladder">Speed ladder</a><a href="#history">Your history</a><a href="#guides">Guides</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Typing trainer · no signup</div>
+      <h1>Your fingers already know the way. <em>Teach them.</em></h1>
+      <p class="lead">Take a 30-second test, see exactly which keys slow you down, then fix them with short finger drills. Everything is saved on this device only.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#test">Take the speed test</a>
+        <a class="btn ghost" href="#lessons">Start from lesson 1</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
