@@ -497,3 +497,53 @@ function renderDrills(){
     });
   });
 }
+
+function renderLessons(){
+  var done=LESSONS.filter(function(_,i){return state.lessons[i];}).length;
+  $("lessonSummary").textContent=done+" of "+LESSONS.length+" lessons ticked. Tick one only when it feels easy, not when you have merely read it.";
+  $("lessonList").innerHTML=LESSONS.map(function(l,i){
+    return '<div class="lesson reveal in"><div class="num">'+(i+1)+'</div><div><h3>'+l.t+'</h3><p>'+l.p+'</p></div>'+
+      '<label><input type="checkbox" class="lesson-check" data-i="'+i+'"'+(state.lessons[i]?" checked":"")+'> Got it</label></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".lesson-check"),function(cb){
+    cb.addEventListener("change",function(){
+      state.lessons[cb.getAttribute("data-i")]=cb.checked;save();renderLessons();
+      if(cb.checked)toast("Lesson ticked. Small and steady wins.");
+    });
+  });
+}
+function renderGuides(){
+  $("guideGrid").innerHTML=GUIDES.map(function(g){
+    return '<article class="card reveal in"><span class="tag">'+g.tag+'</span><h3>'+g.t+'</h3><p>'+g.p+'</p></article>';
+  }).join("");
+}
+
+/* ---------- keyboard ---------- */
+function renderKeyboard(nextChar){
+  $("kbRows").innerHTML=KB_ROWS.map(function(row){
+    return '<div class="kb-row">'+row.map(function(k){
+      var err=state.errors[k]||0,cls="key";
+      if(err>=4)cls+=" err2";else if(err>=2)cls+=" err1";
+      if(nextChar&&nextChar.toLowerCase()===k)cls+=" next";
+      var home=(k==="f"||k==="j")?"<small>HOME</small>":"";
+      return '<div class="'+cls+'">'+k+home+'</div>';
+    }).join("")+'</div>';
+  }).join("")+'<div class="kb-row"><div class="key wide'+(nextChar===" "?" next":"")+'" style="max-width:340px">space</div></div>';
+}
+
+/* ---------- typing test ---------- */
+var test={text:"",mode:"30",cat:"everyday",kind:"test",typed:[],totalKeys:0,correctKeys:0,startAt:null,timer:null,finished:false,passageIdx:0};
+function pickPassage(){
+  var list=PASSAGES[test.cat];
+  test.passageIdx=(test.passageIdx+1)%list.length;
+  return list[test.passageIdx];
+}
+function loadTest(text,mode,kind){
+  clearInterval(test.timer);
+  test.text=text;test.mode=mode;test.kind=kind||"test";
+  test.typed=[];test.totalKeys=0;test.correctKeys=0;test.startAt=null;test.finished=false;
+  $("typeInput").value="";
+  $("resultCard").className="";$("resultCard").innerHTML="";
+  Array.prototype.forEach.call(document.querySelectorAll(".mode-chip"),function(c){c.classList.toggle("on",c.getAttribute("data-mode")===String(mode));});
+  renderPassage();updateMeta();
+  $("fingerHint").innerHTML="Click the paper to begin. First key: <b>"+labelChar(text[0])+"</b> — "+(FINGERS[text[0].toLowerCase()]||"the matching finger")+".";
